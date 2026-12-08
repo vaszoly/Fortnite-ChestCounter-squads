@@ -14,6 +14,45 @@ public static class GuiPage
         ["overlay"] = L.T("Overlay", "Overlay", "Overlay"),
         ["settings"] = L.T("Réglages", "Settings", "Ajustes"),
         ["help"] = L.T("Aide", "Help", "Ayuda"),
+        ["clips"] = L.T("Clips", "Clips", "Clips"),
+        ["clipsIntro"] = L.T("Choisis une partie, affiche la bande sur la rediffusion, puis coche chaque coffre une fois son clip enregistré.",
+            "Pick a match, show the strip over the replay, then tick each chest once its clip is saved.",
+            "Elige una partida, muestra la banda sobre la repetición y marca cada cofre cuando hayas guardado su clip."),
+        ["clipsMatch"] = L.T("Partie", "Match", "Partida"),
+        ["clipsPlacement"] = L.T("Placement de la bande", "Strip placement", "Colocación de la banda"),
+        ["clipsShow"] = L.T("Bande sur la rediffusion", "Strip over the replay", "Banda sobre la repetición"),
+        ["clipsShowHelp"] = L.T("Une bande transparente au-dessus de la timeline de Fortnite, avec un repère par coffre. Ctrl+Maj+T l'affiche ou la masque.",
+            "A transparent strip above Fortnite's replay timeline, with one tick per chest. Ctrl+Shift+T shows or hides it.",
+            "Una banda transparente sobre la línea de tiempo de Fortnite, con una marca por cofre. Ctrl+Mayús+T la muestra u oculta."),
+        ["clipsCalibrate"] = L.T("Calibrer la bande", "Calibrate the strip", "Calibrar la banda"),
+        ["clipsCalibrateHelp"] = L.T("Déverrouille la bande, place-la juste au-dessus de la timeline de Fortnite, puis fais glisser ses deux extrémités sur le début (0:00) et sur la fin. Verrouille-la ensuite.",
+            "Unlock the strip, place it just above Fortnite's replay timeline, then drag its two ends onto the start (0:00) and the end. Lock it afterwards.",
+            "Desbloquea la banda, colócala justo encima de la línea de tiempo de Fortnite y arrastra sus dos extremos al principio (0:00) y al final. Luego bloquéala."),
+        ["clipsCalibratedHelp"] = L.T("Bande placée. Déverrouille-la pour l'ajuster, puis verrouille-la quand les repères sont alignés.",
+            "Strip placed. Unlock it to adjust, then lock it when the ticks line up.",
+            "Banda colocada. Desbloquéala para ajustarla y bloquéala cuando las marcas estén alineadas."),
+        ["clipsLock"] = L.T("Verrouiller la bande", "Lock the strip", "Bloquear la banda"),
+        ["clipsReset"] = L.T("Remettre en place", "Reset position", "Restablecer posición"),
+        ["clipsOffset"] = L.T("Décalage (secondes)", "Offset (seconds)", "Desfase (segundos)"),
+        ["clipsOffsetHelp"] = L.T("0 en temps normal. Si tous les repères sont décalés du même temps (par exemple parce que la timeline de Fortnite commence au bus), entre ici le temps de replay où elle commence.",
+            "0 normally. If every tick is shifted by the same time (for example because Fortnite's timeline starts at the bus), enter the replay time it starts at.",
+            "0 normalmente. Si todas las marcas están desplazadas el mismo tiempo (por ejemplo, porque la línea de tiempo de Fortnite empieza en el autobús), introduce el tiempo de repetición en el que empieza."),
+        ["clipsRecorded"] = L.T("Enregistré", "Recorded", "Grabado"),
+        ["clipsProgress"] = L.T("{0} / {1} clips cochés", "{0} / {1} clips ticked", "{0} / {1} clips marcados"),
+        ["clipsTime"] = L.T("Heure", "Time", "Hora"),
+        ["clipsKind"] = L.T("Type", "Type", "Tipo"),
+        ["clipsBroken"] = L.T("Détruit", "Broken", "Destruido"),
+        ["clipsChests"] = L.T("coffres", "chests", "cofres"),
+        ["clipsNoMatch"] = L.T("Aucune partie comptée pour l'instant.", "No counted match yet.", "Aún no hay ninguna partida contada."),
+        ["clipsHotkey"] = L.T("Ctrl+Maj+T affiche ou masque la bande.", "Ctrl+Shift+T shows or hides the strip.", "Ctrl+Mayús+T muestra u oculta la banda."),
+        ["clipsNoHotkey"] = L.T("Ctrl+Maj+T est déjà pris par un autre programme : utilise l'interrupteur.", "Ctrl+Shift+T is already used by another program: use the switch.", "Ctrl+Mayús+T ya lo usa otro programa: usa el interruptor."),
+        ["clipsUnavailable"] = L.T("Bande indisponible sur ce PC : sa fenêtre n'a pas pu s'ouvrir.", "Strip unavailable on this PC: its window could not open.", "Banda no disponible en este PC: su ventana no se pudo abrir."),
+        ["clipsObs"] = L.T("OBS : capture de jeu (pas de capture d'écran) et tampon de relecture. La bande n'apparaît pas dans les clips.",
+            "OBS: use Game Capture (not Display Capture) and a replay buffer. The strip is not in the clips.",
+            "OBS: captura de juego (no captura de pantalla) y búfer de repetición. La banda no aparece en los clips."),
+        ["clipsPremiere"] = L.T("Premiere : importe les clips OBS ; la liste te donne l'ordre et les heures.",
+            "Premiere: import the OBS clips; the list gives you the order and the times.",
+            "Premiere: importa los clips de OBS; la lista te da el orden y las horas."),
         ["total"] = L.T("Coffres au total", "Chests in total", "Cofres en total"),
         ["totalSub"] = L.T("ouverts ou détruits par toi", "opened or destroyed by you", "abiertos o destruidos por ti"),
         ["byHand"] = L.T("dont {0} ajoutés à la main", "{0} of them added by hand", "de ellos, {0} añadidos a mano"),
@@ -272,6 +311,11 @@ public static class GuiPage
         table.st td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
         table.st tr:last-child td{border-bottom:none}
         table.st .n{text-align:right;white-space:nowrap}
+        .kdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px;background:#c9a24f}
+        .kdot.k-rare{background:#8b5cf6}.kdot.k-buried{background:#c98a4b}.kdot.k-relic{background:#22d3c8}.kdot.k-broken{background:#c8412f}
+        table.st tr.done td{opacity:.5}
+        .ck{display:inline-flex;align-items:center;cursor:pointer}
+        .ck input{width:20px;height:20px;accent-color:#1f7f7a;cursor:pointer}
         .who2{color:var(--cmuted);font-size:13px}
         .est{color:var(--cmuted)}
         .err{color:var(--warn);font-weight:600}
@@ -322,7 +366,7 @@ public static class GuiPage
         </div></div><div id="scroll"><main><div id="app"><p class="note">…</p></div><section id="activityPane" class="hidden"><h2 class="pirate"></h2><div class="card log"></div></section><section id="reportPane" class="hidden"><iframe id="rep" title="Report" scrolling="no"></iframe></section><div id="foot"></div></main></div>
         <dialog id="dlg" aria-labelledby="dlgT"><div class="dhead"><h2 class="pirate" id="dlgT"></h2><button type="button" class="dclose" id="dlgX">×</button></div><div id="dlgB"></div></dialog>
         <script>
-        const TOKEN='__TOKEN__';let S=null,tab=(()=>{const h=location.hash.slice(1);if(['home','squad','report','overlay','settings','help'].includes(h))return h;try{return localStorage.getItem('cc-gui-tab')||'home'}catch(e){return 'home'}})(),estimate=null,stopped=false,copied=false;
+        const TOKEN='__TOKEN__';let S=null,tab=(()=>{const h=location.hash.slice(1);if(['home','squad','report','clips','overlay','settings','help'].includes(h))return h;try{return localStorage.getItem('cc-gui-tab')||'home'}catch(e){return 'home'}})(),estimate=null,stopped=false,copied=false;
         const $=s=>document.querySelector(s);
         // In the counter's own window (?w=1): the title bar of the page, its buttons sent to the window.
         const host=window.chrome&&window.chrome.webview;let maximized=false;
@@ -344,14 +388,14 @@ public static class GuiPage
         function render(force){
           const T=S.txt;document.documentElement.lang=S.lang;
           const head=`<header><div class="brand"><svg width="44" height="44" viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="20" width="44" height="28" rx="4" fill="#7a4a1e" stroke="#e7b440" stroke-width="3"/><path d="M6 26 Q28 4 50 26" fill="#965d27" stroke="#e7b440" stroke-width="3"/><rect x="24" y="24" width="8" height="10" rx="2" fill="#e7b440"/></svg><div><h1 class="pirate">${esc(S.appName)}</h1><div class="who">${S.profiles.length>1?`<select aria-label="${esc(T.profile)}" title="${esc(T.profile)}" onchange="api('profile',this.value)">${S.profiles.map(p=>`<option value="${esc(p.key)}" ${p.key===S.profileKey?'selected':''}>${esc(p.name)} (${esc(p.matches)})</option>`).join('')}</select>`:`<span>${esc(S.player||'')}</span>`}<span>v${esc(S.version)}</span></div></div></div><span class="pill ${S.status.kind}"><i></i>${esc(S.status.text)}</span></header>
-          <nav>${['home','squad','report','overlay','settings','help'].map(t=>`<button class="${t===tab?'on':''}" onclick="setTab('${t}')">${esc(T[t==='squad'?'squadTab':t])}</button>`).join('')}</nav>`;
+          <nav>${['home','squad','report','clips','overlay','settings','help'].map(t=>`<button class="${t===tab?'on':''}" onclick="setTab('${t}')">${esc(T[t==='squad'?'squadTab':t])}</button>`).join('')}</nav>`;
           if(!force&&busyHeader())return;
           if(!force&&busy()){$('#hdr').innerHTML=head;appHtml=null;return}
           // A click in progress (button pressed, not released yet): rebuilding now would replace its button and the click
           // would be lost. The next refresh, 2 s later, catches up.
           if(!force&&pressedAt&&Date.now()-pressedAt<3000)return;
           let v='';
-          if(tab==='home')v=home(T);else if(tab==='squad')v=squadView(T);else if(tab==='overlay')v=overlay(T);else if(tab==='settings')v=settings(T);else if(tab==='help')v=help(T);
+          if(tab==='home')v=home(T);else if(tab==='squad')v=squadView(T);else if(tab==='clips')v=clipsView(T);else if(tab==='overlay')v=overlay(T);else if(tab==='settings')v=settings(T);else if(tab==='help')v=help(T);
           // Rebuilt only when something changed: the buttons stay the same elements between two refreshes.
           const app=`<div id="hdr">${head}</div>${notices(T)}<div id="view">${v}</div>`;
           if(force||app!==appHtml){$('#app').innerHTML=app;appHtml=app}
@@ -464,6 +508,30 @@ public static class GuiPage
             <p class="note">${esc(T.squadPrivacy)}</p>`;
           return h;
         }
+        function clipsView(T){
+          const c=S.clips;
+          if(!c||!c.matches.length)return `<div class="card">${esc(T.clipsNoMatch)}</div>`;
+          const m=c.selected;
+          let h=`<div class="card">
+            <div class="row"><div><div class="t">${esc(T.clipsMatch)}</div><div class="h">${esc(T.clipsIntro)}</div></div><div>${sel('clipMatch',m?m.id:c.match,c.matches)}</div></div>
+            ${row(esc(T.clipsShow),esc(T.clipsShowHelp),sw('clipsShow',c.show,'showTimeline'))}
+            <div class="row"><div><div class="t">${esc(T.clipsPlacement)}</div><div class="h">${esc(c.unlocked?T.clipsCalibrateHelp:c.calibrated?T.clipsCalibratedHelp:T.clipsCalibrateHelp)}</div></div><div class="actions">
+              ${c.unlocked?`<button class="b main" onclick="api('lockTimeline')">${esc(T.clipsLock)}</button>`:`<button class="b main" onclick="api('calibrateTimeline')">${esc(T.clipsCalibrate)}</button>`}
+              <button class="b" onclick="api('resetTimeline')">${esc(T.clipsReset)}</button>
+            </div></div>
+            <div class="row"><div><div class="t">${esc(T.clipsOffset)}</div><div class="h">${esc(T.clipsOffsetHelp)}</div></div><div class="actions"><input type="number" id="clioff" step="0.1" style="width:120px" value="${esc(m?m.offset:0)}"><button class="b" onclick="api('clipOffset',parseFloat($('#clioff').value||'0'))">${esc(T.save)}</button></div></div>
+            ${!c.running?`<p class="note" style="color:var(--cmuted);margin:0 0 4px">${esc(T.clipsUnavailable)}</p>`:c.hotkey?`<p class="note" style="color:var(--cmuted);margin:0 0 4px">${esc(T.clipsHotkey)}</p>`:`<p class="note" style="color:var(--cmuted);margin:0 0 4px">${esc(T.clipsNoHotkey)}</p>`}
+          </div>`;
+          if(!m)return h+`<div class="card">${esc(T.clipsNoMatch)}</div>`;
+          h+=`<section><h2 class="pirate">${esc(m.when)} · ${esc(m.mode)}</h2><div class="card">
+            <div class="row" style="border-bottom:none;padding-top:0"><div class="who2">${esc(m.duration)} · ${esc(m.chests)} ${esc(T.clipsChests)}</div><div class="t num">${esc(fmt(T.clipsProgress,m.recorded,m.total))}</div></div>
+            <table class="st"><tr><th class="n">#</th><th class="n">${esc(T.clipsTime)}</th><th>${esc(T.clipsKind)}</th><th>${esc(T.clipsBroken)}</th><th>${esc(T.clipsRecorded)}</th></tr>
+            ${m.ticks.map(t=>`<tr class="${t.recorded?'done':''}"><td class="n num">${t.n}</td><td class="n num">${esc(t.time)}</td><td${t.items?` title="${esc(t.items)}"`:''}><span class="kdot ${t.kindClass}"></span>${esc(t.kind)}</td><td>${t.broken?'<span class="err">×</span>':''}</td><td><label class="ck"><input type="checkbox" ${t.recorded?'checked':''} onchange="setRecorded(${t.i},this.checked)" aria-label="${esc(T.clipsRecorded)}"></label></td></tr>`).join('')}</table>
+          </div></section>
+          <p class="note">${esc(T.clipsObs)}<br>${esc(T.clipsPremiere)}</p>`;
+          return h;
+        }
+        async function setRecorded(i,on){await api('clipRecorded',{index:i,on:on,match:S.clips&&S.clips.match})}
         function overlay(T){
           const o=S.overlay;
           let h=`<div class="card">${row(esc(T.inGame),esc(T.inGameHelp),sw('ov',o.show,'showOverlay'))}

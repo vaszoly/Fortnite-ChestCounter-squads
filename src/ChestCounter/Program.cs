@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using System.Diagnostics;
+using System.Globalization;
 using System.Text;
 using ChestCounter;
 
@@ -363,6 +364,12 @@ Console.CancelKeyPress += (_, e) => { e.Cancel = true; quit = true; wake.Set(); 
 GuiServer? guiServer = null;
 var guiWindowed = false; // the page is shown in the counter's own window (WebView2), not in a browser
 var guiActions = new ConcurrentQueue<Action>();
+// The replay timeline strip lives for the whole run, hidden until the player turns it on: Ctrl+Shift+T can always
+// bring it back. It does not show anything while no match is selected.
+if (OperatingSystem.IsWindows())
+{
+    StartTimelineOverlay();
+}
 object? lastGuiState = null;
 var welcome = firstRun;
 if (gui)
@@ -549,6 +556,7 @@ watcher?.Dispose();
 if (OperatingSystem.IsWindows())
 {
     NativeOverlay.Stop();
+    TimelineOverlay.Stop();
     if (guiWindowed)
     {
         GuiWindow.Close();
@@ -908,6 +916,66 @@ object GuiState()
     }
 }
 
+// The 60 latest matches, plus the selected one when it is older (it must stay in the match list).
+List<MatchRecord> RecentMatches(List<MatchRecord> matches, MatchRecord? selected)
+{
+    var recent = matches.OrderByDescending(m => m.MatchStartUtc ?? m.AnalyzedAtUtc).Take(60).ToList();
+    if (selected != null && recent.All(m => m.SessionId != selected.SessionId))
+    {
+        recent.Add(selected);
+    }
+    return recent;
+}
+
+// The Clips tab: the matches to choose from, and the chests of the selected one (numbered, with their recorded state).
+object ClipGui(List<MatchRecord> matches)
+{
+    var selected = ClipTimeline.Selected(matches, config.ClipMatch);
+    object? selectedJson = null;
+    if (selected != null)
+    {
+        selectedJson = new
+        {
+            id = selected.SessionId,
+            when = L.DateTimeShort(L.Shown(selected.MatchStartUtc ?? selected.AnalyzedAtUtc)),
+            mode = Pretty.Playlist(selected.Playlist),
+            duration = Pace.Duration(selected.DurationSeconds),
+            chests = selected.ChestsOpened,
+            recorded = selected.Chests.Count(c => c.Recorded),
+            total = selected.Chests.Count,
+            offset = selected.ClipOffsetSeconds,
+            ticks = selected.Chests.Select((c, i) => new
+            {
+                i,
+                n = i + 1,
+                time = ClipTimeline.TimeText(c.TimeSeconds),
+                kind = L.Name(c.Kind),
+                kindClass = ClipTimeline.KindClass(c.Kind, c.Destroyed),
+                broken = c.Destroyed,
+                recorded = c.Recorded,
+                items = string.Join(" · ", c.Items.Take(6).Select(TreasureNames.Friendly)),
+            }).ToList(),
+        };
+    }
+    return new
+    {
+        match = selected?.SessionId,
+        show = config.ShowTimeline,
+        running = OperatingSystem.IsWindows() && TimelineOverlay.IsRunning,
+        visible = OperatingSystem.IsWindows() && TimelineOverlay.IsVisible,
+        unlocked = config.ClipTimelineUnlocked,
+        calibrated = config.ClipTimelineCalibrated,
+        hotkey = OperatingSystem.IsWindows() && TimelineOverlay.HotkeyRegistered,
+        matches = RecentMatches(matches, selected)
+            .Select(m => new object[]
+            {
+                m.SessionId,
+                $"{L.DateTimeShort(L.Shown(m.MatchStartUtc ?? m.AnalyzedAtUtc))} · {Pretty.Playlist(m.Playlist)} · {L.Count(m.ChestsOpened, "coffre", "chest", "cofre")}",
+            }).ToList(),
+        selected = selectedJson,
+    };
+}
+
 object BuildGuiState()
 {
     var view = Profiles.View(data, config);
@@ -1018,6 +1086,7 @@ object BuildGuiState()
             opacities = OverlayAppearance.Opacities,
             squad = config.ShowSquadTotal,
         },
+        clips = ClipGui(matches),
         profiles = Profiles.List(data).Select(p => new { key = p.Key, name = p.Name, matches = L.N(p.Matches), chests = L.N(p.Chests) }).ToList(),
         profileKey = profile?.Key,
         settings = new
@@ -1062,6 +1131,8 @@ object? RunGuiAction(string name, System.Text.Json.JsonElement value)
     bool Bool() => value.ValueKind == System.Text.Json.JsonValueKind.True;
     string Str() => value.ValueKind == System.Text.Json.JsonValueKind.String ? value.GetString() ?? "" : value.ToString();
     int Int() => value.ValueKind == System.Text.Json.JsonValueKind.Number ? value.GetInt32() : ChestEstimate.ParseNumber(Str()) ?? 0;
+    double Num() => value.ValueKind == System.Text.Json.JsonValueKind.Number ? value.GetDouble()
+        : double.TryParse(Str(), NumberStyles.Float, CultureInfo.InvariantCulture, out var parsed) ? parsed : 0;
     var settingsChanged = true;
     object? result = null;
     switch (name)
@@ -1100,6 +1171,94 @@ object? RunGuiAction(string name, System.Text.Json.JsonElement value)
             break;
         case "overlaySize": config.OverlaySize = OverlayAppearance.ClampSize(Int()); ApplyOverlayAppearance(); break;
         case "overlayOpacity": config.OverlayOpacity = OverlayAppearance.ClampOpacity(Int()); ApplyOverlayAppearance(); break;
+        case "showTimeline":
+            config.ShowTimeline = Bool();
+            UpdateTimelineOverlay();
+            store.SaveConfig(config);
+            settingsChanged = false;
+            break;
+        case "calibrateTimeline":
+            config.ShowTimeline = true;
+            config.ClipTimelineUnlocked = true;
+            if (OperatingSystem.IsWindows() && TimelineOverlay.IsRunning)
+            {
+                TimelineOverlay.SetUnlocked(true);
+            }
+            UpdateTimelineOverlay();
+            store.SaveConfig(config);
+            settingsChanged = false;
+            break;
+        case "lockTimeline":
+            config.ClipTimelineUnlocked = false;
+            config.ClipTimelineCalibrated = true;
+            if (OperatingSystem.IsWindows() && TimelineOverlay.IsRunning)
+            {
+                TimelineOverlay.SetUnlocked(false);
+            }
+            store.SaveConfig(config);
+            settingsChanged = false;
+            break;
+        case "resetTimeline":
+            config.ClipTimelineX = null;
+            config.ClipTimelineY = null;
+            config.ClipTimelineWidth = null;
+            config.ClipTimelineCalibrated = false;
+            config.ClipTimelineUnlocked = true;
+            config.ShowTimeline = true;
+            if (OperatingSystem.IsWindows() && TimelineOverlay.IsRunning)
+            {
+                TimelineOverlay.ResetGeometry();
+                TimelineOverlay.SetUnlocked(true);
+            }
+            UpdateTimelineOverlay();
+            store.SaveConfig(config);
+            settingsChanged = false;
+            break;
+        case "clipMatch":
+            if (Profiles.View(data, config).Matches.Any(m => m.SessionId == Str()))
+            {
+                config.ClipMatch = Str();
+                UpdateTimelineOverlay();
+                store.SaveConfig(config);
+            }
+            settingsChanged = false;
+            break;
+        case "clipRecorded":
+            if (value.ValueKind == System.Text.Json.JsonValueKind.Object
+                && value.TryGetProperty("index", out var clipIndex) && clipIndex.TryGetInt32(out var recordedIndex)
+                && value.TryGetProperty("on", out var clipOn))
+            {
+                // The page sends the match it showed: a selection that just changed cannot tick the wrong chest.
+                MatchRecord? match = null;
+                if (value.TryGetProperty("match", out var clipMatchId) && clipMatchId.ValueKind == System.Text.Json.JsonValueKind.String)
+                {
+                    var id = clipMatchId.GetString();
+                    match = Profiles.View(data, config).Matches.FirstOrDefault(m => m.SessionId == id);
+                }
+                match ??= SelectedClipMatch();
+                if (match != null && recordedIndex >= 0 && recordedIndex < match.Chests.Count)
+                {
+                    match.Chests[recordedIndex].Recorded = clipOn.ValueKind == System.Text.Json.JsonValueKind.True;
+                    store.SaveData(data);
+                    UpdateTimelineOverlay();
+                }
+            }
+            settingsChanged = false;
+            break;
+        case "clipOffset":
+            if (SelectedClipMatch() is { } offsetMatch)
+            {
+                var offset = Num();
+                if (!double.IsFinite(offset))
+                {
+                    offset = 0;
+                }
+                offsetMatch.ClipOffsetSeconds = Math.Clamp(offset, 0, Math.Max(0, ClipTimeline.Duration(offsetMatch) - 1));
+                store.SaveData(data);
+                UpdateTimelineOverlay();
+            }
+            settingsChanged = false;
+            break;
         case "showSquadTotal": config.ShowSquadTotal = Bool(); break;
         case "showSquadInReport": config.ShowSquadInReport = Bool(); store.SaveConfig(config); settingsChanged = false; break;
         case "showTeamInReport": config.ShowTeamTreasuresInReport = Bool(); store.SaveConfig(config); settingsChanged = false; break;
@@ -1265,7 +1424,7 @@ static bool AcquireInstance(Mutex m, TimeSpan wait)
     }
 }
 
-static void UpdateOverlay(Store store, Config config, TrackerData d, MatchRecord? live, bool inProgress)
+void UpdateOverlay(Store store, Config config, TrackerData d, MatchRecord? live, bool inProgress)
 {
     ReportWriter.OverlayStyle = config.OverlayStyle;
     var view = OverlayModel.Build(Profiles.View(d, config), live, inProgress, config.ShowSquadTotal, config.SquadHeadline);
@@ -1274,6 +1433,67 @@ static void UpdateOverlay(Store store, Config config, TrackerData d, MatchRecord
     {
         NativeOverlay.Update(view);
     }
+    UpdateTimelineOverlay();
+}
+
+// ---- Replay timeline strip (Clips tab) ----------------------------------------------------------
+
+/// <summary>The match whose chests the strip and the Clips tab show: the chosen one, else the latest.</summary>
+MatchRecord? SelectedClipMatch()
+{
+    var view = Profiles.View(data, config);
+    return ClipTimeline.Selected(view.Matches, config.ClipMatch);
+}
+
+void UpdateTimelineOverlay()
+{
+    if (!OperatingSystem.IsWindows() || !TimelineOverlay.IsRunning)
+    {
+        return;
+    }
+    var match = SelectedClipMatch();
+    if (match == null)
+    {
+        TimelineOverlay.SetVisible(false);
+        return;
+    }
+    TimelineOverlay.Update(ClipTimeline.View(match));
+    TimelineOverlay.SetVisible(config.ShowTimeline);
+}
+
+void StartTimelineOverlay()
+{
+    if (!OperatingSystem.IsWindows() || TimelineOverlay.IsRunning)
+    {
+        return;
+    }
+    TimelineOverlay.Start(config.ClipTimelineX, config.ClipTimelineY, config.ClipTimelineWidth, config.ClipTimelineUnlocked,
+        (x, y, width) =>
+        {
+            // Called from the strip's thread: the counter's loop applies it, so that config.json has one writer at a time.
+            guiActions.Enqueue(() =>
+            {
+                config.ClipTimelineX = x;
+                config.ClipTimelineY = y;
+                config.ClipTimelineWidth = width;
+                try { store.SaveConfig(config); } catch { /* ignore */ }
+            });
+            wake.Set();
+        },
+        () =>
+        {
+            // Ctrl+Shift+T: the window thread only asks; the counter's loop changes the setting and the page.
+            guiActions.Enqueue(ToggleTimeline);
+            wake.Set();
+        });
+    UpdateTimelineOverlay();
+}
+
+void ToggleTimeline()
+{
+    config.ShowTimeline = !config.ShowTimeline;
+    UpdateTimelineOverlay();
+    try { store.SaveConfig(config); } catch { /* ignore */ }
 }
 
 // Below-normal priority + Windows 11 "efficiency mode" (EcoQoS): the game always comes first.

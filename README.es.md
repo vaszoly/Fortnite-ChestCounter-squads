@@ -57,11 +57,12 @@ Como Fortnite solo escribe la clave de descifrado de la repetición al terminar 
 
 ## La ventana
 
-Seis pestañas: **Inicio**, **Equipo**, **Informe**, **Overlay**, **Ajustes** y **Ayuda**. Arriba, tu cuenta y lo que está haciendo el contador (*Esperando una partida*, *Partida en curso*, *Contando los cofres…*).
+Siete pestañas: **Inicio**, **Equipo**, **Informe**, **Clips**, **Overlay**, **Ajustes** y **Ayuda**. Arriba, tu cuenta y lo que está haciendo el contador (*Esperando una partida*, *Partida en curso*, *Contando los cofres…*).
 
 - **Equipo**: crear o unirse a un equipo, su código, sus miembros y las partidas jugadas juntos (ver [Sincronización del equipo](#sincronización-del-equipo)).
 - **Inicio**: el total del equipo (en un equipo), tu total, tu sesión, tu última partida, tus cofres por minuto y tus tesoros, los botones del overlay y de las actualizaciones, y la actividad (cada partida contada, o por qué se ignoró una).
 - **Informe**: todas tus estadísticas (ver más abajo).
+- **Clips**: los cofres de una partida, numerados con su hora; muestra una banda sobre la repetición de Fortnite y marca cada cofre cuando hayas guardado su clip de OBS.
 - **Overlay**: el overlay en el juego y la página para OBS.
 - **Ajustes**: idioma, horas (locales o UTC, reloj de 12 o 24 horas), área de notificación, abrir con Fortnite, actualizaciones, carpeta de repeticiones.
 - **Ayuda**: cómo funciona, tu carpeta de datos, el registro de errores, un enlace para informar de un problema, y **Desinstalar**.

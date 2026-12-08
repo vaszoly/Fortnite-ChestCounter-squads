@@ -57,11 +57,12 @@ Comme Fortnite n'écrit la clé de déchiffrement du replay qu'à la fin de la p
 
 ## La fenêtre
 
-Six onglets : **Accueil**, **Équipe**, **Rapport**, **Overlay**, **Réglages** et **Aide**. En haut, ton compte et ce que fait le compteur (*En attente d'une partie*, *Partie en cours*, *Comptage des coffres…*).
+Sept onglets : **Accueil**, **Équipe**, **Rapport**, **Clips**, **Overlay**, **Réglages** et **Aide**. En haut, ton compte et ce que fait le compteur (*En attente d'une partie*, *Partie en cours*, *Comptage des coffres…*).
 
 - **Équipe** : créer ou rejoindre une équipe, son code, ses membres et les parties jouées ensemble (voir [Synchronisation d'équipe](#synchronisation-déquipe)).
 - **Accueil** : le total d'équipe (dans une équipe), ton total, ta session, ta dernière partie, tes coffres par minute et tes trésors, les boutons de l'overlay et des mises à jour, et l'activité (chaque partie comptée, ou pourquoi une partie a été ignorée).
 - **Rapport** : toutes tes statistiques (voir plus bas).
+- **Clips** : les coffres d'une partie, numérotés avec leur heure ; affiche une bande sur la rediffusion de Fortnite et coche chaque coffre une fois son clip OBS enregistré.
 - **Overlay** : l'overlay en jeu et la page pour OBS.
 - **Réglages** : langue, heures (locales ou UTC, sur 12 ou 24 heures), zone de notification, ouverture avec Fortnite, mises à jour, dossier des replays.
 - **Aide** : le fonctionnement, ton dossier de données, le journal d'erreurs, un lien pour signaler un problème, et **Désinstaller**.

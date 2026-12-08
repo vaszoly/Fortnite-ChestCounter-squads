@@ -10,6 +10,9 @@ public sealed class ChestRecord
     public string Blueprint { get; set; } = "";
     /// <summary>True when the chest was destroyed by the player instead of being opened.</summary>
     public bool Destroyed { get; set; }
+
+    /// <summary>Ticked off in the Clips tab once its OBS clip has been saved.</summary>
+    public bool Recorded { get; set; }
     public List<string> Items { get; set; } = new();
     public List<string> TreasureItems { get; set; } = new();
 }
@@ -98,6 +101,12 @@ public sealed class MatchRecord
     public DateTime AnalyzedAtUtc { get; set; }
     public DateTime? MatchStartUtc { get; set; }
     public int? DurationSeconds { get; set; }
+
+    /// <summary>
+    /// Replay time (seconds) the game's replay timeline starts at: 0 normally, or the bus jump when the game's
+    /// timeline starts after the warm-up. Used by the Clips strip (see <see cref="ClipTimeline"/>).
+    /// </summary>
+    public double ClipOffsetSeconds { get; set; }
 
     /// <summary>
     /// Seconds the player actually played: from the jump out of the bus to their elimination (or the end of the match).
@@ -211,6 +220,23 @@ public sealed class Config
 
     /// <summary>Size of the overlay in percent (100 = normal), on top of the Windows display scaling.</summary>
     public int OverlaySize { get; set; } = 100;
+
+    /// <summary>The replay timeline strip is shown over Fortnite (Clips tab).</summary>
+    public bool ShowTimeline { get; set; }
+
+    /// <summary>Match whose chests the strip and the Clips tab show (SessionId); null = the most recent one.</summary>
+    public string? ClipMatch { get; set; }
+
+    /// <summary>Strip rectangle in screen pixels (null until placed); its height is fixed.</summary>
+    public int? ClipTimelineX { get; set; }
+    public int? ClipTimelineY { get; set; }
+    public int? ClipTimelineWidth { get; set; }
+
+    /// <summary>True once the strip has been aligned with the game's replay timeline.</summary>
+    public bool ClipTimelineCalibrated { get; set; }
+
+    /// <summary>Strip unlocked: it can be moved and its ends dragged (calibration), instead of click-through.</summary>
+    public bool ClipTimelineUnlocked { get; set; }
 
     /// <summary>Opacity of the overlay in percent (100 = opaque).</summary>
     public int OverlayOpacity { get; set; } = 100;

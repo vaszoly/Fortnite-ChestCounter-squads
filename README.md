@@ -57,11 +57,12 @@ Because Fortnite only writes the replay's decryption key when the match ends, ch
 
 ## The window
 
-Six tabs: **Home**, **Squad**, **Report**, **Overlay**, **Settings** and **Help**. At the top, your account and what the counter is doing (*Waiting for a match*, *Match in progress*, *Counting the chests…*).
+Seven tabs: **Home**, **Squad**, **Report**, **Clips**, **Overlay**, **Settings** and **Help**. At the top, your account and what the counter is doing (*Waiting for a match*, *Match in progress*, *Counting the chests…*).
 
 - **Home**: the squad total (when you are in a squad), your total, this session, your last match, your chests per minute and your treasures, the buttons of the overlay and of the updates, and the activity (each match counted, or why one was skipped).
 - **Squad**: create or join a squad, its code, its members and the matches played together (see [Squad sync](#squad-sync)).
 - **Report**: all your statistics (see below).
+- **Clips**: the chests of a match, numbered with their times; align a timeline strip over Fortnite's replay and tick each chest off once its OBS clip is saved.
 - **Overlay**: the in-game overlay and the page for OBS.
 - **Settings**: language, times (local or UTC, 12- or 24-hour clock), notification area, open with Fortnite, updates, replays folder.
 - **Help**: how it works, your data folder, the error log, a link to report a problem, and **Uninstall**.

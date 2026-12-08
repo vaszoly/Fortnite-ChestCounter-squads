@@ -2,9 +2,10 @@
 
 > **Turn on replays in Fortnite first**: *Settings → Game → Replays → Record Replays: On*. The tool only reads these replay files: no game modification, no access to the game's memory. It goes online to GitHub (new versions, can be turned off, and the treasure pictures once) and, only if you create or join a squad, to the squad relay (encrypted).
 
-**What's new in 1.6.2**
-- **Your chances count the whole team**: the treasure hunt shares every treasure with the team, so the odds of Pirate Shop Access and the other treasures now count your teammates' chests too (random teammates included): each member's own count in a synced squad, otherwise the chests seen in your replays
-- **December Treasure Hours**: the surprise session of Friday, December 4 (Pirate Shop Access ×3) and the final one of Saturday, December 5 (Pirate Shop Access ×10, gold outfit ×20, vehicles ×10) are added. Chests opened during a Treasure Hour now also show what they count as at the normal odds: 20 chests at ×3 count as 60
+**What's new in 1.7.0**
+- **Clips tab**: every chest of a chosen match is listed with its number, time, kind and a recorded checkbox. Tick them off as you save their OBS clips: the list keeps the count and dims the recorded ticks on the strip
+- **Replay timeline strip**: a transparent, click-through strip over Fortnite's replay timeline marks every chest of the match. Align it once with the replay's start and end, then Ctrl+Shift+T shows or hides it. Nothing is drawn in the game; the counter still only reads replay files
+- **Made for per-chest OBS clips**: the numbered, time-stamped list and the strip locate each chest while you scrub the replay; OBS Game Capture keeps the strip out of the recorded clips. A per-match offset handles a replay timeline that starts at the bus instead of the replay's 0:00
 
 **Also new since 1.6.0**
 - **Chests per minute, match by match**: a new chart in the report (Report tab and `report.html`) shows your chests per minute for each of your last 100 matches, with a line for the average of the last 5, and the squad's next to it when you are in a synced squad. Hover a match to see its date, chests and time played
@@ -22,9 +23,10 @@ Windows may show *"Windows protected your PC"* (unsigned exe): *More info → Ru
 
 > **Active d'abord les rediffusions dans Fortnite** : *Paramètres → Jeu → Rediffusions → Enregistrer les rediffusions : Activé*. L'outil lit uniquement ces fichiers replay : aucune modification du jeu, aucun accès à la mémoire du jeu. Il se connecte à GitHub (nouvelles versions, désactivable, et une fois les images des trésors) et, seulement si tu crées ou rejoins une équipe, au relais de l'équipe (chiffré).
 
-**Nouveautés de la 1.6.2**
-- **Tes chances comptent toute l'équipe** : la chasse au trésor partage chaque trésor avec l'équipe, donc les chances de l'accès à la boutique pirate et des autres trésors comptent aussi les coffres de tes coéquipiers (coéquipiers aléatoires compris) : le compte de chaque membre dans une équipe synchronisée, sinon les coffres vus dans tes replays
-- **Heures du trésor de décembre** : la session surprise du vendredi 4 décembre (accès à la boutique pirate ×3) et la dernière du samedi 5 décembre (accès à la boutique pirate ×10, tenue dorée ×20, véhicules ×10) sont ajoutées. Les coffres ouverts pendant une heure du trésor montrent aussi ce qu'ils valent aux chances normales : 20 coffres à ×3 comptent comme 60
+**Nouveautés de la 1.7.0**
+- **Onglet Clips** : chaque coffre d'une partie choisie est listé avec son numéro, son heure, son type et une case « enregistré ». Coche-les au fur et à mesure de tes clips OBS : la liste tient le compte et grise les repères enregistrés sur la bande
+- **Bande sur la timeline** : une bande transparente, qui laisse passer la souris, au-dessus de la timeline de Fortnite marque chaque coffre de la partie. Aligne-la une fois sur le début et la fin de la rediffusion, puis Ctrl+Maj+T l'affiche ou la masque. Rien n'est dessiné dans le jeu ; le compteur ne lit toujours que les replays
+- **Pensé pour les clips OBS par coffre** : la liste numérotée et horodatée et la bande repèrent chaque coffre pendant que tu parcours la rediffusion ; la capture de jeu d'OBS ne filme pas la bande. Un décalage par partie gère une timeline qui commence au bus plutôt qu'à 0:00
 
 **Aussi nouveau depuis la 1.6.0**
 - **Coffres par minute, partie par partie** : un nouveau graphique dans le rapport (onglet Rapport et `report.html`) montre tes coffres par minute pour chacune de tes 100 dernières parties, avec une ligne pour la moyenne des 5 dernières, et celui de l'équipe à côté quand tu es dans une équipe synchronisée. Survole une partie pour voir sa date, ses coffres et le temps joué
@@ -42,9 +44,10 @@ Windows peut afficher « Windows a protégé votre ordinateur » (exe non signé
 
 > **Activa primero las repeticiones en Fortnite**: *Ajustes → Juego → Repeticiones → Grabar repeticiones: Activado*. La herramienta solo lee esos archivos de repetición: ninguna modificación del juego, ningún acceso a la memoria del juego. Se conecta a GitHub (nuevas versiones, se puede desactivar, y una vez las imágenes de los tesoros) y, solo si creas o te unes a un equipo, al relé del equipo (cifrado).
 
-**Novedades de la 1.6.2**
-- **Tus probabilidades cuentan todo el equipo**: la búsqueda del tesoro comparte cada tesoro con el equipo, así que las probabilidades del acceso a la tienda pirata y de los demás tesoros cuentan también los cofres de tus compañeros (compañeros aleatorios incluidos): el recuento de cada miembro en un equipo sincronizado, si no los cofres vistos en tus repeticiones
-- **Horas del tesoro de diciembre**: se añaden la sesión sorpresa del viernes 4 de diciembre (acceso a la tienda pirata ×3) y la última del sábado 5 de diciembre (acceso a la tienda pirata ×10, traje dorado ×20, vehículos ×10). Los cofres abiertos durante una hora del tesoro muestran también lo que valen con las probabilidades normales: 20 cofres a ×3 cuentan como 60
+**Novedades de la 1.7.0**
+- **Pestaña Clips**: cada cofre de una partida elegida aparece con su número, hora, tipo y una casilla de «grabado». Márcalos a medida que guardas sus clips de OBS: la lista lleva la cuenta y atenúa las marcas grabadas de la banda
+- **Banda sobre la línea de tiempo**: una banda transparente, que deja pasar el ratón, sobre la línea de tiempo de Fortnite marca cada cofre de la partida. Alinéala una vez con el principio y el final de la repetición y Ctrl+Mayús+T la muestra u oculta. No se dibuja nada en el juego; el contador sigue leyendo solo las repeticiones
+- **Pensada para clips de OBS por cofre**: la lista numerada y con horas y la banda localizan cada cofre mientras recorres la repetición; la captura de juego de OBS no graba la banda. Un desfase por partida resuelve una línea de tiempo que empieza en el autobús en lugar de 0:00
 
 **También nuevo desde la 1.6.0**
 - **Cofres por minuto, partida por partida**: un nuevo gráfico en el informe (pestaña Informe y `report.html`) muestra tus cofres por minuto en cada una de tus 100 últimas partidas, con una línea para la media de las 5 últimas, y el del equipo al lado cuando estás en un equipo sincronizado. Pasa el ratón sobre una partida para ver su fecha, sus cofres y el tiempo jugado

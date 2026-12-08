@@ -273,8 +273,18 @@ public sealed class Tracker
 
         if (existing != null)
         {
-            // Re-analysis with a newer version of the tool: replace the old record.
+            // Re-analysis with a newer version of the tool: replace the old record, keeping what the player set in
+            // the Clips tab (the same chest is recognised by its time).
             record.AnalyzedAtUtc = existing.AnalyzedAtUtc;
+            record.ClipOffsetSeconds = existing.ClipOffsetSeconds;
+            foreach (var old in existing.Chests.Where(c => c.Recorded))
+            {
+                var near = record.Chests.OrderBy(c => Math.Abs(c.TimeSeconds - old.TimeSeconds)).FirstOrDefault();
+                if (near != null && Math.Abs(near.TimeSeconds - old.TimeSeconds) <= 1f)
+                {
+                    near.Recorded = true;
+                }
+            }
             _data.Matches.Remove(existing);
         }
 
